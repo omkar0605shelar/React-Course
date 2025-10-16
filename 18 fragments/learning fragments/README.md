@@ -1,0 +1,1 @@
+In these, we learned fragments, key, map method, props
