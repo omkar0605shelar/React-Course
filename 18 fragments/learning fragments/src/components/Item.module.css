@@ -5,3 +5,7 @@
   font-weight: 500;
   color: orangered;
 }
+.button{
+  margin-left: 5px;
+  float: right;
+}
