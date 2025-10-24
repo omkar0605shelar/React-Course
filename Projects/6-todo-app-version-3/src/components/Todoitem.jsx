@@ -1,4 +1,11 @@
-function Todoitem ({todoName, todoDate, onDeleteItem}) {
+import { MdDelete } from "react-icons/md";
+import { useContext } from "react";
+import { TodoItemsContext } from "../store/todo-items-store";
+
+function Todoitem ({todoName, todoDate}) {
+
+  const {deleteItem} = useContext(TodoItemsContext);
+
   return (
   <div className="container text-left">
     <div className="row kg-row">
@@ -12,8 +19,8 @@ function Todoitem ({todoName, todoDate, onDeleteItem}) {
         <button 
         type="button" 
         className="btn btn-danger kg-button"
-        onClick={() => onDeleteItem(todoName)}>
-          Delete
+        onClick={() => deleteItem(todoName)}>
+          <MdDelete />
         </button>
       </div>
     </div>

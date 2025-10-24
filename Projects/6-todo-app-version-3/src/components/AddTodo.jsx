@@ -1,55 +1,50 @@
 import styles from './AddTodo.module.css';
-import { useState } from 'react';
+import { useContext } from 'react';
+import { TodoItemsContext } from '../store/todo-items-store';
+import { IoMdAdd } from "react-icons/io";
+import { useRef } from 'react';
 
-function AddTodo({ onNewItem }) {
+function AddTodo() {
+  const {addNewItem} = useContext(TodoItemsContext);
+  const todoNameElement = useRef();
+  const dueDateElement = useRef();
 
-  const [todoName, setTodoName] = useState('');
-  const [dueDate, setDueDate] = useState('');
-
-  const handleNameChange = (event) => {
-    setTodoName(event.target.value);
-  };
-
-  const handleDateChange = (event) => {
-    setDueDate(event.target.value);
-  };
-
-  const handleAddButtonClick = () => {
-    onNewItem(todoName, dueDate)
-    setDueDate('');
-    setTodoName('');
+  const handleAddButtonClick = (event) => {
+    event.preventDefault();
+    const todoName = todoNameElement.current.value;
+    const dueDate = dueDateElement.current.value;
+    todoNameElement.current.value='';
+    dueDateElement.current.value='';
+    addNewItem(todoName, dueDate);
   }
 
   return ( 
     <div className="container text-center">
-      <div className="row kg-row">
+      <form className="row kg-row" onSubmit={handleAddButtonClick}>
         <div className="col-6">
           <input 
             type="text" 
             placeholder="Enter todo" 
+            ref={todoNameElement}
             className={styles['input-todo']} 
-            value={todoName}
-            onChange={handleNameChange}
           />
         </div>
         <div className="col-4">
           <input 
             type="date" 
-            className={styles['input-todo']}
-            value={dueDate} 
-            onChange={handleDateChange}
+            ref={dueDateElement}
+            className={styles['input-todo']} 
           />
         </div>
         <div className="col-2">
           <button 
-            type="button" 
-            className="btn btn-success kg-button"
-            onClick={handleAddButtonClick}
+          type="submit"
+          className="btn btn-success kg-button"
           >
-            Add
+            <IoMdAdd />
           </button>
         </div>
-      </div>
+      </form>
     </div>
   );
 }
