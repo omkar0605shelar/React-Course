@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { createContext, useReducer } from "react";
 
 const DEFAULT_CONTEXT = {
@@ -51,14 +52,14 @@ const PostListProvider = ({ children }) => {
     });
   };
 
-  const deletePost = (postId) => {
+  const deletePost = useCallback((postId) => {
     console.log(`Delete post called for: ${postId}`);
 
     dispatchPostList({
       type: 'DELETE_POST',
       payload: { id: postId },
     });
-  };
+  }, [dispatchPostList]);
 
   return (
     <PostList.Provider value={{ postList, addPost, addInitialPost, deletePost }}>
