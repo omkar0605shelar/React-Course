@@ -1,0 +1,1 @@
+In this project, i applied all hooks and methods which are created for react by redux.
