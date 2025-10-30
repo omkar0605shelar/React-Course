@@ -1,3 +1,1 @@
-Use hooks => useRef, UseState, UseContext, useRedcuer and implement project named "7-social-media"
-
-useEffect hook is also used here.
+In these chapter, i learned react router, layout routes, route links and submiting data using actions and data fetching using loader and  navigation using useNavigate hook.
